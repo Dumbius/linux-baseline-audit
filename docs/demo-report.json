@@ -1,0 +1,431 @@
+{
+  "meta": {
+    "主机": "demo-web-01",
+    "模式": "演示样本",
+    "时间": "2026-08-31 01:24:08"
+  },
+  "score": 60,
+  "grade": "C",
+  "summary": {
+    "通过": 21,
+    "不通过": 8,
+    "建议关注": 16,
+    "无法检测": 1
+  },
+  "checks": [
+    {
+      "check_id": "SEC-ACC-01",
+      "name": "空口令账户",
+      "group": "账户与口令",
+      "severity": "high",
+      "status": "pass",
+      "detail": "未发现空口令账户",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-ACC-02",
+      "name": "UID=0 账户",
+      "group": "账户与口令",
+      "severity": "high",
+      "status": "fail",
+      "detail": "root 之外存在 UID=0 账户: toor",
+      "advice": "确认是否为入侵残留，用 userdel 删除或 usermod -u 改回普通 UID"
+    },
+    {
+      "check_id": "SEC-ACC-03",
+      "name": "口令有效期",
+      "group": "账户与口令",
+      "severity": "medium",
+      "status": "pass",
+      "detail": "PASS_MAX_DAYS=90",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-ACC-04",
+      "name": "口令最小长度",
+      "group": "账户与口令",
+      "severity": "medium",
+      "status": "fail",
+      "detail": "最小长度 5（要求 >=8）",
+      "advice": "在 /etc/login.defs 设置 PASS_MIN_LEN 8，并启用 pam_pwquality minlen=8"
+    },
+    {
+      "check_id": "SEC-ACC-05",
+      "name": "口令复杂度模块",
+      "group": "账户与口令",
+      "severity": "medium",
+      "status": "pass",
+      "detail": "已启用 pam_pwquality/pam_cracklib",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-ACC-06",
+      "name": "登录失败锁定",
+      "group": "账户与口令",
+      "severity": "medium",
+      "status": "fail",
+      "detail": "未启用登录失败锁定",
+      "advice": "在 /etc/pam.d/system-auth 中加入 pam_faillock.so（deny=5 unlock_time=600）"
+    },
+    {
+      "check_id": "SEC-ACC-07",
+      "name": "系统账户 shell",
+      "group": "账户与口令",
+      "severity": "low",
+      "status": "warn",
+      "detail": "系统账户持有可登录 shell: mysql(/bin/bash)",
+      "advice": "执行 usermod -s /sbin/nologin <账户> 收回登录能力"
+    },
+    {
+      "check_id": "SEC-ACC-08",
+      "name": "PATH 不含当前目录",
+      "group": "账户与口令",
+      "severity": "medium",
+      "status": "fail",
+      "detail": "/etc/profile: PATH=$PATH:.",
+      "advice": "从 PATH 中删除 '.'、'./' 与空项，避免执行到被替换的同名恶意程序"
+    },
+    {
+      "check_id": "SEC-ACC-09",
+      "name": "su 命令限制",
+      "group": "账户与口令",
+      "severity": "low",
+      "status": "unknown",
+      "detail": "无法读取 /etc/pam.d/su",
+      "advice": "在真实 Linux 主机以 root 运行可获得完整结果"
+    },
+    {
+      "check_id": "SEC-SSH-01",
+      "name": "SSH 禁止 root 登录",
+      "group": "SSH 服务",
+      "severity": "high",
+      "status": "fail",
+      "detail": "PermitRootLogin yes",
+      "advice": "在 sshd_config 设置 PermitRootLogin no 并 systemctl reload sshd"
+    },
+    {
+      "check_id": "SEC-SSH-02",
+      "name": "SSH 密钥认证",
+      "group": "SSH 服务",
+      "severity": "medium",
+      "status": "warn",
+      "detail": "PasswordAuthentication yes",
+      "advice": "先确认密钥可用，再设置 PasswordAuthentication no 并 reload sshd"
+    },
+    {
+      "check_id": "SEC-SSH-03",
+      "name": "SSH MaxAuthTries",
+      "group": "SSH 服务",
+      "severity": "low",
+      "status": "fail",
+      "detail": "MaxAuthTries 6（要求 <=4）",
+      "advice": "在 sshd_config 设置 MaxAuthTries 4"
+    },
+    {
+      "check_id": "SEC-SSH-04",
+      "name": "SSH LoginGraceTime",
+      "group": "SSH 服务",
+      "severity": "low",
+      "status": "fail",
+      "detail": "LoginGraceTime 120s（要求 <=60）",
+      "advice": "在 sshd_config 设置 LoginGraceTime 60"
+    },
+    {
+      "check_id": "SEC-SSH-05",
+      "name": "SSH 会话超时",
+      "group": "SSH 服务",
+      "severity": "low",
+      "status": "warn",
+      "detail": "未配置 ClientAliveInterval（空闲会话不超时）",
+      "advice": "设置 ClientAliveInterval 300、ClientAliveCountMax 2"
+    },
+    {
+      "check_id": "SEC-SSH-06",
+      "name": "SSH X11 转发",
+      "group": "SSH 服务",
+      "severity": "low",
+      "status": "pass",
+      "detail": "X11Forwarding no（或未开启）",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-SSH-07",
+      "name": "SSH 登录白名单",
+      "group": "SSH 服务",
+      "severity": "medium",
+      "status": "warn",
+      "detail": "未配置 AllowUsers/AllowGroups",
+      "advice": "在 sshd_config 设置 AllowUsers <运维账号>，收窄可登录用户面"
+    },
+    {
+      "check_id": "SEC-SSH-08",
+      "name": "SSH 端口",
+      "group": "SSH 服务",
+      "severity": "low",
+      "status": "warn",
+      "detail": "使用默认端口 22",
+      "advice": "可改为高位端口减少扫描噪音；注意同步放行防火墙"
+    },
+    {
+      "check_id": "SEC-FILE-01",
+      "name": "/etc/passwd 权限",
+      "group": "文件与权限",
+      "severity": "medium",
+      "status": "pass",
+      "detail": "/etc/passwd 权限 644",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-FILE-02",
+      "name": "/etc/shadow 权限",
+      "group": "文件与权限",
+      "severity": "high",
+      "status": "pass",
+      "detail": "/etc/shadow 权限 600",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-FILE-03",
+      "name": "/etc/gshadow 权限",
+      "group": "文件与权限",
+      "severity": "high",
+      "status": "pass",
+      "detail": "/etc/gshadow 权限 000",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-FILE-04",
+      "name": "/etc/group 权限",
+      "group": "文件与权限",
+      "severity": "medium",
+      "status": "pass",
+      "detail": "/etc/group 权限 644",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-FILE-05",
+      "name": "cron 权限",
+      "group": "文件与权限",
+      "severity": "medium",
+      "status": "pass",
+      "detail": "权限符合要求",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-FILE-06",
+      "name": "root 密钥目录权限",
+      "group": "文件与权限",
+      "severity": "medium",
+      "status": "warn",
+      "detail": "未检测到 /root/.ssh（该机可能未配置密钥登录）",
+      "advice": "若使用密钥登录：mkdir -p /root/.ssh && chmod 700 /root/.ssh"
+    },
+    {
+      "check_id": "SEC-FILE-07",
+      "name": "默认 umask",
+      "group": "文件与权限",
+      "severity": "medium",
+      "status": "warn",
+      "detail": "未找到 umask 配置",
+      "advice": "在 /etc/profile 追加 umask 027"
+    },
+    {
+      "check_id": "SEC-FILE-08",
+      "name": "关键文件属主",
+      "group": "文件与权限",
+      "severity": "low",
+      "status": "pass",
+      "detail": "属主均为 root:root",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-NET-01",
+      "name": "IPv4 转发",
+      "group": "网络与内核",
+      "severity": "medium",
+      "status": "warn",
+      "detail": "net.ipv4.ip_forward = 1（要求 0）",
+      "advice": "非路由/容器宿主机建议 sysctl -w net.ipv4.ip_forward=0 并写入 /etc/sysctl.d/99-baseline.conf"
+    },
+    {
+      "check_id": "SEC-NET-02",
+      "name": "拒绝 ICMP 重定向",
+      "group": "网络与内核",
+      "severity": "medium",
+      "status": "pass",
+      "detail": "net.ipv4.conf.all.accept_redirects = 0",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-NET-03",
+      "name": "不发送 ICMP 重定向",
+      "group": "网络与内核",
+      "severity": "medium",
+      "status": "pass",
+      "detail": "net.ipv4.conf.all.send_redirects = 0",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-NET-04",
+      "name": "拒绝源路由包",
+      "group": "网络与内核",
+      "severity": "medium",
+      "status": "pass",
+      "detail": "net.ipv4.conf.all.accept_source_route = 0",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-NET-05",
+      "name": "忽略广播 ICMP",
+      "group": "网络与内核",
+      "severity": "low",
+      "status": "pass",
+      "detail": "net.ipv4.icmp_echo_ignore_broadcasts = 1",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-NET-06",
+      "name": "SYN Cookie 防护",
+      "group": "网络与内核",
+      "severity": "high",
+      "status": "pass",
+      "detail": "net.ipv4.tcp_syncookies = 1",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-NET-07",
+      "name": "记录伪造包",
+      "group": "网络与内核",
+      "severity": "low",
+      "status": "fail",
+      "detail": "net.ipv4.conf.all.log_martians = 0（要求 1）",
+      "advice": "写入 /etc/sysctl.d/99-baseline.conf: net.ipv4.conf.all.log_martians = 1"
+    },
+    {
+      "check_id": "SEC-NET-08",
+      "name": "主机防火墙",
+      "group": "网络与内核",
+      "severity": "high",
+      "status": "pass",
+      "detail": "检测到已启用的防火墙/规则",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-SVC-01",
+      "name": "明文远程服务",
+      "group": "服务与进程",
+      "severity": "high",
+      "status": "pass",
+      "detail": "未安装 telnet/rsh 类服务",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-SVC-02",
+      "name": "时间同步",
+      "group": "服务与进程",
+      "severity": "low",
+      "status": "pass",
+      "detail": "时间同步服务运行中",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-SVC-03",
+      "name": "监听端口审计",
+      "group": "服务与进程",
+      "severity": "low",
+      "status": "warn",
+      "detail": "服务绑定在所有网卡: 0.0.0.0:8080",
+      "advice": "确认业务是否需要对全网开放；仅内网访问的服务绑定 127.0.0.1/内网 IP，并用防火墙收口"
+    },
+    {
+      "check_id": "SEC-LOG-01",
+      "name": "syslog 服务",
+      "group": "日志与审计",
+      "severity": "medium",
+      "status": "pass",
+      "detail": "rsyslog 运行中",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-LOG-02",
+      "name": "auditd 审计",
+      "group": "日志与审计",
+      "severity": "medium",
+      "status": "warn",
+      "detail": "auditd 未运行",
+      "advice": "yum install audit && systemctl enable --now auditd，配置关键文件监控规则"
+    },
+    {
+      "check_id": "SEC-LOG-03",
+      "name": "history 审计",
+      "group": "日志与审计",
+      "severity": "low",
+      "status": "warn",
+      "detail": "未配置 HISTTIMEFORMAT/HISTSIZE",
+      "advice": "在 /etc/profile.d/security.sh 写入 HISTTIMEFORMAT='%F %T ' 与 HISTSIZE=10000"
+    },
+    {
+      "check_id": "SEC-LOG-04",
+      "name": "登录日志权限",
+      "group": "日志与审计",
+      "severity": "medium",
+      "status": "pass",
+      "detail": "/var/log/secure 权限 600",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-LOG-05",
+      "name": "日志集中收集",
+      "group": "日志与审计",
+      "severity": "low",
+      "status": "warn",
+      "detail": "未配置远程日志转发（本机被清日志即可抹掉痕迹）",
+      "advice": "在 rsyslog.conf 配置 *.* @@<日志服务器>:514"
+    },
+    {
+      "check_id": "SEC-LOG-06",
+      "name": "cron 访问控制",
+      "group": "日志与审计",
+      "severity": "low",
+      "status": "warn",
+      "detail": "仅配置了 /etc/cron.deny 黑名单",
+      "advice": "改为白名单模式：touch /etc/cron.allow && chmod 600 /etc/cron.allow"
+    },
+    {
+      "check_id": "SEC-HRD-01",
+      "name": "强制访问控制",
+      "group": "加固基线",
+      "severity": "medium",
+      "status": "warn",
+      "detail": "SELinux/AppArmor 均未启用",
+      "advice": "启用 SELinux（setenforce 1 并修改 /etc/selinux/config）或 AppArmor"
+    },
+    {
+      "check_id": "SEC-HRD-02",
+      "name": "核心转储禁用",
+      "group": "加固基线",
+      "severity": "medium",
+      "status": "pass",
+      "detail": "已限制核心转储",
+      "advice": ""
+    },
+    {
+      "check_id": "SEC-HRD-03",
+      "name": "自动安全更新",
+      "group": "加固基线",
+      "severity": "low",
+      "status": "warn",
+      "detail": "未检测到自动安全更新配置",
+      "advice": "CentOS 启用 yum-cron，Ubuntu 配置 unattended-upgrades"
+    },
+    {
+      "check_id": "SEC-HRD-04",
+      "name": "/tmp 挂载加固",
+      "group": "加固基线",
+      "severity": "low",
+      "status": "warn",
+      "detail": "/tmp 未独立挂载（与根分区共用）",
+      "advice": "可为 /tmp 配置独立 tmpfs 挂载并加 noexec,nodev,nosuid"
+    }
+  ]
+}

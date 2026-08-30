@@ -1,0 +1,13 @@
+{
+  "/etc/passwd":  { "mode": "644", "owner": "root", "group": "root" },
+  "/etc/shadow":  { "mode": "600", "owner": "root", "group": "root" },
+  "/etc/gshadow": { "mode": "000", "owner": "root", "group": "root" },
+  "/etc/group":   { "mode": "644", "owner": "root", "group": "root" },
+  "/etc/crontab": { "mode": "600", "owner": "root", "group": "root" },
+  "/etc/cron.hourly":  { "mode": "700", "owner": "root", "group": "root" },
+  "/etc/cron.daily":   { "mode": "700", "owner": "root", "group": "root" },
+  "/etc/cron.weekly":  { "mode": "700", "owner": "root", "group": "root" },
+  "/etc/cron.monthly": { "mode": "700", "owner": "root", "group": "root" },
+  "/var/log/secure":   { "mode": "600", "owner": "root", "group": "root" },
+  "/var/log/messages": { "mode": "600", "owner": "root", "group": "root" }
+}

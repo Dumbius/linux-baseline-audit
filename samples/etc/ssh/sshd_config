@@ -1,0 +1,13 @@
+# 样本 sshd_config：root 可直接密码登录，多个加固项缺失
+Port 22
+AddressFamily any
+ListenAddress 0.0.0.0
+PermitRootLogin yes
+PasswordAuthentication yes
+MaxAuthTries 6
+LoginGraceTime 2m
+PubkeyAuthentication yes
+X11Forwarding no
+PrintMotd yes
+UseDNS no
+Subsystem	sftp	/usr/libexec/openssh/sftp-server

@@ -1,0 +1,21 @@
+{
+  "hostname": [0, "demo-web-01\n"],
+
+  "firewalld_active": [0, "active\n"],
+  "ufw_status": [1, "Status: inactive\n"],
+  "iptables_rules": [0, "-P INPUT ACCEPT\n-P FORWARD ACCEPT\n-P OUTPUT ACCEPT\n"],
+
+  "chronyd_active": [0, "active\n"],
+  "ntpd_active": [3, "inactive\n"],
+  "timesyncd_active": [3, "inactive\n"],
+
+  "rsyslog_active": [0, "active\n"],
+  "auditd_active": [3, "inactive\n"],
+  "apparmor_active": [3, "inactive\n"],
+  "yum_cron_active": [3, "inactive\n"],
+  "dnf_automatic_active": [3, "inactive\n"],
+
+  "rpm_plain_services": [1, "package telnet-server is not installed\npackage rsh-server is not installed\npackage ypserv is not installed\n"],
+
+  "ss_listen": "Netid  State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nudp    UNCONN 0      0      127.0.0.53%lo:53   0.0.0.0:*\ntcp    LISTEN 0      128    0.0.0.0:22         0.0.0.0:*\ntcp    LISTEN 0      128    0.0.0.0:8080       0.0.0.0:*\ntcp    LISTEN 0      128    127.0.0.1:3306     0.0.0.0:*\ntcp    LISTEN 0      128    [::]:22            [::]:*\n"
+}

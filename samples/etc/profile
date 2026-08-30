@@ -1,0 +1,22 @@
+# 样本 /etc/profile：PATH 包含当前目录（目录投毒风险），未配置 umask 与 history 审计
+pathmunge () {
+	case ":${PATH}:" in
+		*:"$1":*)
+			;;
+		*)
+			if [ "$2" = "after" ] ; then
+				PATH=$PATH:$1
+			else
+				PATH=$1:$PATH
+			fi
+	esac
+}
+
+PATH=$PATH:.
+export PATH
+
+if [ -x /usr/bin/id ]; then
+	USER="`/usr/bin/id -un`"
+	LOGNAME=$USER
+	MAIL="/var/spool/mail/$USER"
+fi

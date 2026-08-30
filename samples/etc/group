@@ -1,0 +1,8 @@
+root:x:0:
+bin:x:1:root,bin,daemon
+daemon:x:2:root,bin,daemon
+adm:x:4:root,adm,daemon
+mysql:x:27:mysql
+appuser:x:1000:
+deploy:x:1001:
+wheel:x:10:root,deploy

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux 安全基线巡检报告</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #f1f5f9; color: #0f172a; }
+.wrap { max-width: 1080px; margin: 24px auto; padding: 0 16px; }
+.card { background: #fff; border-radius: 12px; box-shadow: 0 1px 4px rgba(15,23,42,.08); padding: 24px; margin-bottom: 20px; }
+h1 { font-size: 22px; margin-bottom: 4px; }
+h2 { font-size: 17px; margin-bottom: 12px; border-left: 4px solid #2563eb; padding-left: 10px; }
+.meta { color: #64748b; font-size: 13px; margin-bottom: 16px; }
+.head { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; }
+.chip { padding: 6px 14px; border-radius: 999px; color: #fff; font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: #f8fafc; text-align: left; padding: 8px 10px; border-bottom: 2px solid #e2e8f0; white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+tr:hover td { background: #f8fafc; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; color: #fff; font-size: 12px; }
+.id { color: #64748b; font-family: Consolas, monospace; white-space: nowrap; }
+.detail { font-family: Consolas, monospace; font-size: 12px; color: #334155; word-break: break-all; }
+.advice { color: #475569; }
+footer { color: #94a3b8; font-size: 12px; text-align: center; padding: 12px 0 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="head">
+      <div>
+        <h1>Linux 安全基线巡检报告</h1>
+        <div class="meta">主机 demo-web-01 · 模式 演示样本 · 时间 2026-08-31 01:24:08</div>
+        <div class="chips"><span class="chip" style="background:#16a34a">通过 21</span><span class="chip" style="background:#dc2626">不通过 8</span><span class="chip" style="background:#d97706">建议关注 16</span><span class="chip" style="background:#6b7280">无法检测 1</span></div>
+      </div>
+      
+    <svg width="130" height="130" viewBox="0 0 130 130" role="img" aria-label="安全评分">
+      <circle cx="65" cy="65" r="52" fill="none" stroke="#e2e8f0" stroke-width="12"/>
+      <circle cx="65" cy="65" r="52" fill="none" stroke="#d97706" stroke-width="12"
+              stroke-dasharray="196.0 326.7" stroke-linecap="round"
+              transform="rotate(-90 65 65)"/>
+      <text x="65" y="62" text-anchor="middle" font-size="30" font-weight="bold" fill="#d97706">60</text>
+      <text x="65" y="86" text-anchor="middle" font-size="14" fill="#64748b">等级 C</text>
+    </svg>
+    </div>
+  </div>
+  <div class="card"><h2>账户与口令</h2><table><tr><th style="width:88px">状态</th><th style="width:110px">编号</th><th>检查项</th><th style="width:30%">现状</th><th style="width:30%">修复建议</th></tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-ACC-01</td>
+      <td>空口令账户<br><span class="id">高危</span></td>
+      <td class="detail">未发现空口令账户</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#dc2626">不通过</span></td>
+      <td class="id">SEC-ACC-02</td>
+      <td>UID=0 账户<br><span class="id">高危</span></td>
+      <td class="detail">root 之外存在 UID=0 账户: toor</td>
+      <td class="advice">确认是否为入侵残留，用 userdel 删除或 usermod -u 改回普通 UID</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-ACC-03</td>
+      <td>口令有效期<br><span class="id">中危</span></td>
+      <td class="detail">PASS_MAX_DAYS=90</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#dc2626">不通过</span></td>
+      <td class="id">SEC-ACC-04</td>
+      <td>口令最小长度<br><span class="id">中危</span></td>
+      <td class="detail">最小长度 5（要求 &gt;=8）</td>
+      <td class="advice">在 /etc/login.defs 设置 PASS_MIN_LEN 8，并启用 pam_pwquality minlen=8</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-ACC-05</td>
+      <td>口令复杂度模块<br><span class="id">中危</span></td>
+      <td class="detail">已启用 pam_pwquality/pam_cracklib</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#dc2626">不通过</span></td>
+      <td class="id">SEC-ACC-06</td>
+      <td>登录失败锁定<br><span class="id">中危</span></td>
+      <td class="detail">未启用登录失败锁定</td>
+      <td class="advice">在 /etc/pam.d/system-auth 中加入 pam_faillock.so（deny=5 unlock_time=600）</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#d97706">建议关注</span></td>
+      <td class="id">SEC-ACC-07</td>
+      <td>系统账户 shell<br><span class="id">低危</span></td>
+      <td class="detail">系统账户持有可登录 shell: mysql(/bin/bash)</td>
+      <td class="advice">执行 usermod -s /sbin/nologin &lt;账户&gt; 收回登录能力</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#dc2626">不通过</span></td>
+      <td class="id">SEC-ACC-08</td>
+      <td>PATH 不含当前目录<br><span class="id">中危</span></td>
+      <td class="detail">/etc/profile: PATH=$PATH:.</td>
+      <td class="advice">从 PATH 中删除 &#x27;.&#x27;、&#x27;./&#x27; 与空项，避免执行到被替换的同名恶意程序</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#6b7280">无法检测</span></td>
+      <td class="id">SEC-ACC-09</td>
+      <td>su 命令限制<br><span class="id">低危</span></td>
+      <td class="detail">无法读取 /etc/pam.d/su</td>
+      <td class="advice">在真实 Linux 主机以 root 运行可获得完整结果</td>
+    </tr></table></div><div class="card"><h2>SSH 服务</h2><table><tr><th style="width:88px">状态</th><th style="width:110px">编号</th><th>检查项</th><th style="width:30%">现状</th><th style="width:30%">修复建议</th></tr>
+    <tr>
+      <td><span class="badge" style="background:#dc2626">不通过</span></td>
+      <td class="id">SEC-SSH-01</td>
+      <td>SSH 禁止 root 登录<br><span class="id">高危</span></td>
+      <td class="detail">PermitRootLogin yes</td>
+      <td class="advice">在 sshd_config 设置 PermitRootLogin no 并 systemctl reload sshd</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#d97706">建议关注</span></td>
+      <td class="id">SEC-SSH-02</td>
+      <td>SSH 密钥认证<br><span class="id">中危</span></td>
+      <td class="detail">PasswordAuthentication yes</td>
+      <td class="advice">先确认密钥可用，再设置 PasswordAuthentication no 并 reload sshd</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#dc2626">不通过</span></td>
+      <td class="id">SEC-SSH-03</td>
+      <td>SSH MaxAuthTries<br><span class="id">低危</span></td>
+      <td class="detail">MaxAuthTries 6（要求 &lt;=4）</td>
+      <td class="advice">在 sshd_config 设置 MaxAuthTries 4</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#dc2626">不通过</span></td>
+      <td class="id">SEC-SSH-04</td>
+      <td>SSH LoginGraceTime<br><span class="id">低危</span></td>
+      <td class="detail">LoginGraceTime 120s（要求 &lt;=60）</td>
+      <td class="advice">在 sshd_config 设置 LoginGraceTime 60</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#d97706">建议关注</span></td>
+      <td class="id">SEC-SSH-05</td>
+      <td>SSH 会话超时<br><span class="id">低危</span></td>
+      <td class="detail">未配置 ClientAliveInterval（空闲会话不超时）</td>
+      <td class="advice">设置 ClientAliveInterval 300、ClientAliveCountMax 2</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-SSH-06</td>
+      <td>SSH X11 转发<br><span class="id">低危</span></td>
+      <td class="detail">X11Forwarding no（或未开启）</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#d97706">建议关注</span></td>
+      <td class="id">SEC-SSH-07</td>
+      <td>SSH 登录白名单<br><span class="id">中危</span></td>
+      <td class="detail">未配置 AllowUsers/AllowGroups</td>
+      <td class="advice">在 sshd_config 设置 AllowUsers &lt;运维账号&gt;，收窄可登录用户面</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#d97706">建议关注</span></td>
+      <td class="id">SEC-SSH-08</td>
+      <td>SSH 端口<br><span class="id">低危</span></td>
+      <td class="detail">使用默认端口 22</td>
+      <td class="advice">可改为高位端口减少扫描噪音；注意同步放行防火墙</td>
+    </tr></table></div><div class="card"><h2>文件与权限</h2><table><tr><th style="width:88px">状态</th><th style="width:110px">编号</th><th>检查项</th><th style="width:30%">现状</th><th style="width:30%">修复建议</th></tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-FILE-01</td>
+      <td>/etc/passwd 权限<br><span class="id">中危</span></td>
+      <td class="detail">/etc/passwd 权限 644</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-FILE-02</td>
+      <td>/etc/shadow 权限<br><span class="id">高危</span></td>
+      <td class="detail">/etc/shadow 权限 600</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-FILE-03</td>
+      <td>/etc/gshadow 权限<br><span class="id">高危</span></td>
+      <td class="detail">/etc/gshadow 权限 000</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-FILE-04</td>
+      <td>/etc/group 权限<br><span class="id">中危</span></td>
+      <td class="detail">/etc/group 权限 644</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-FILE-05</td>
+      <td>cron 权限<br><span class="id">中危</span></td>
+      <td class="detail">权限符合要求</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#d97706">建议关注</span></td>
+      <td class="id">SEC-FILE-06</td>
+      <td>root 密钥目录权限<br><span class="id">中危</span></td>
+      <td class="detail">未检测到 /root/.ssh（该机可能未配置密钥登录）</td>
+      <td class="advice">若使用密钥登录：mkdir -p /root/.ssh &amp;&amp; chmod 700 /root/.ssh</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#d97706">建议关注</span></td>
+      <td class="id">SEC-FILE-07</td>
+      <td>默认 umask<br><span class="id">中危</span></td>
+      <td class="detail">未找到 umask 配置</td>
+      <td class="advice">在 /etc/profile 追加 umask 027</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-FILE-08</td>
+      <td>关键文件属主<br><span class="id">低危</span></td>
+      <td class="detail">属主均为 root:root</td>
+      <td class="advice">-</td>
+    </tr></table></div><div class="card"><h2>网络与内核</h2><table><tr><th style="width:88px">状态</th><th style="width:110px">编号</th><th>检查项</th><th style="width:30%">现状</th><th style="width:30%">修复建议</th></tr>
+    <tr>
+      <td><span class="badge" style="background:#d97706">建议关注</span></td>
+      <td class="id">SEC-NET-01</td>
+      <td>IPv4 转发<br><span class="id">中危</span></td>
+      <td class="detail">net.ipv4.ip_forward = 1（要求 0）</td>
+      <td class="advice">非路由/容器宿主机建议 sysctl -w net.ipv4.ip_forward=0 并写入 /etc/sysctl.d/99-baseline.conf</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-NET-02</td>
+      <td>拒绝 ICMP 重定向<br><span class="id">中危</span></td>
+      <td class="detail">net.ipv4.conf.all.accept_redirects = 0</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-NET-03</td>
+      <td>不发送 ICMP 重定向<br><span class="id">中危</span></td>
+      <td class="detail">net.ipv4.conf.all.send_redirects = 0</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-NET-04</td>
+      <td>拒绝源路由包<br><span class="id">中危</span></td>
+      <td class="detail">net.ipv4.conf.all.accept_source_route = 0</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-NET-05</td>
+      <td>忽略广播 ICMP<br><span class="id">低危</span></td>
+      <td class="detail">net.ipv4.icmp_echo_ignore_broadcasts = 1</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-NET-06</td>
+      <td>SYN Cookie 防护<br><span class="id">高危</span></td>
+      <td class="detail">net.ipv4.tcp_syncookies = 1</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#dc2626">不通过</span></td>
+      <td class="id">SEC-NET-07</td>
+      <td>记录伪造包<br><span class="id">低危</span></td>
+      <td class="detail">net.ipv4.conf.all.log_martians = 0（要求 1）</td>
+      <td class="advice">写入 /etc/sysctl.d/99-baseline.conf: net.ipv4.conf.all.log_martians = 1</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-NET-08</td>
+      <td>主机防火墙<br><span class="id">高危</span></td>
+      <td class="detail">检测到已启用的防火墙/规则</td>
+      <td class="advice">-</td>
+    </tr></table></div><div class="card"><h2>服务与进程</h2><table><tr><th style="width:88px">状态</th><th style="width:110px">编号</th><th>检查项</th><th style="width:30%">现状</th><th style="width:30%">修复建议</th></tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-SVC-01</td>
+      <td>明文远程服务<br><span class="id">高危</span></td>
+      <td class="detail">未安装 telnet/rsh 类服务</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-SVC-02</td>
+      <td>时间同步<br><span class="id">低危</span></td>
+      <td class="detail">时间同步服务运行中</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#d97706">建议关注</span></td>
+      <td class="id">SEC-SVC-03</td>
+      <td>监听端口审计<br><span class="id">低危</span></td>
+      <td class="detail">服务绑定在所有网卡: 0.0.0.0:8080</td>
+      <td class="advice">确认业务是否需要对全网开放；仅内网访问的服务绑定 127.0.0.1/内网 IP，并用防火墙收口</td>
+    </tr></table></div><div class="card"><h2>日志与审计</h2><table><tr><th style="width:88px">状态</th><th style="width:110px">编号</th><th>检查项</th><th style="width:30%">现状</th><th style="width:30%">修复建议</th></tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-LOG-01</td>
+      <td>syslog 服务<br><span class="id">中危</span></td>
+      <td class="detail">rsyslog 运行中</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#d97706">建议关注</span></td>
+      <td class="id">SEC-LOG-02</td>
+      <td>auditd 审计<br><span class="id">中危</span></td>
+      <td class="detail">auditd 未运行</td>
+      <td class="advice">yum install audit &amp;&amp; systemctl enable --now auditd，配置关键文件监控规则</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#d97706">建议关注</span></td>
+      <td class="id">SEC-LOG-03</td>
+      <td>history 审计<br><span class="id">低危</span></td>
+      <td class="detail">未配置 HISTTIMEFORMAT/HISTSIZE</td>
+      <td class="advice">在 /etc/profile.d/security.sh 写入 HISTTIMEFORMAT=&#x27;%F %T &#x27; 与 HISTSIZE=10000</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-LOG-04</td>
+      <td>登录日志权限<br><span class="id">中危</span></td>
+      <td class="detail">/var/log/secure 权限 600</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#d97706">建议关注</span></td>
+      <td class="id">SEC-LOG-05</td>
+      <td>日志集中收集<br><span class="id">低危</span></td>
+      <td class="detail">未配置远程日志转发（本机被清日志即可抹掉痕迹）</td>
+      <td class="advice">在 rsyslog.conf 配置 *.* @@&lt;日志服务器&gt;:514</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#d97706">建议关注</span></td>
+      <td class="id">SEC-LOG-06</td>
+      <td>cron 访问控制<br><span class="id">低危</span></td>
+      <td class="detail">仅配置了 /etc/cron.deny 黑名单</td>
+      <td class="advice">改为白名单模式：touch /etc/cron.allow &amp;&amp; chmod 600 /etc/cron.allow</td>
+    </tr></table></div><div class="card"><h2>加固基线</h2><table><tr><th style="width:88px">状态</th><th style="width:110px">编号</th><th>检查项</th><th style="width:30%">现状</th><th style="width:30%">修复建议</th></tr>
+    <tr>
+      <td><span class="badge" style="background:#d97706">建议关注</span></td>
+      <td class="id">SEC-HRD-01</td>
+      <td>强制访问控制<br><span class="id">中危</span></td>
+      <td class="detail">SELinux/AppArmor 均未启用</td>
+      <td class="advice">启用 SELinux（setenforce 1 并修改 /etc/selinux/config）或 AppArmor</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#16a34a">通过</span></td>
+      <td class="id">SEC-HRD-02</td>
+      <td>核心转储禁用<br><span class="id">中危</span></td>
+      <td class="detail">已限制核心转储</td>
+      <td class="advice">-</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#d97706">建议关注</span></td>
+      <td class="id">SEC-HRD-03</td>
+      <td>自动安全更新<br><span class="id">低危</span></td>
+      <td class="detail">未检测到自动安全更新配置</td>
+      <td class="advice">CentOS 启用 yum-cron，Ubuntu 配置 unattended-upgrades</td>
+    </tr>
+    <tr>
+      <td><span class="badge" style="background:#d97706">建议关注</span></td>
+      <td class="id">SEC-HRD-04</td>
+      <td>/tmp 挂载加固<br><span class="id">低危</span></td>
+      <td class="detail">/tmp 未独立挂载（与根分区共用）</td>
+      <td class="advice">可为 /tmp 配置独立 tmpfs 挂载并加 noexec,nodev,nosuid</td>
+    </tr></table></div>
+  <footer>secbaseline · 参考 CIS Benchmark 与等保 2.0 主机安全要求 · 报告生成于 2026-08-31 01:24:08</footer>
+</div>
+</body>
+</html>

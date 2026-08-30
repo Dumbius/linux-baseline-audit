@@ -1,0 +1,5 @@
+# 样本 /etc/fstab：/tmp 未独立挂载（与根分区共用）
+UUID=8f3b1c2d-4a5b-6c7d-8e9f-0a1b2c3d4e5f /      ext4  defaults              1 1
+UUID=1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d /home  ext4  defaults,nodev        1 2
+UUID=9c8b7a6d-5e4f-3c2b-1a0d-9e8f7a6b5c4d swap   swap  defaults              0 0
+tmpfs  /dev/shm  tmpfs  defaults,nodev,nosuid,noexec  0 0

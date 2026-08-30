@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.html
+!docs/demo-report.html
+*.json.bak
+report.json
+demo-report.json
+!docs/demo-report.json
+
+# 安全扫描工具的本地状态，不入库
+.mimosa/
